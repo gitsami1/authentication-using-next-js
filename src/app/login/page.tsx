@@ -3,7 +3,7 @@ import React, { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import  axios  from "axios";
-import { toast } from "react-hot-toast";
+import { toast,Toaster } from "react-hot-toast";
 export default function LoginPage() {
   const router = useRouter();
   const [user, setUser] = React.useState({
@@ -18,10 +18,12 @@ export default function LoginPage() {
       const response = await axios.post("/api/users/login", user);
       console.log(response.data);
       toast.success("Login successful");
+       
       router.push("/profile");
 
     } catch (error) {
       console.error(error);
+      toast.error("invalid credential");
     
     }
     finally {
@@ -40,6 +42,7 @@ export default function LoginPage() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen py-2">
+      <Toaster position="top-right" />
       <h1>{loading ? "Loading..." : "Login"}</h1>
       <label htmlFor="email">email</label>
       <input

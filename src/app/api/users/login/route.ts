@@ -16,18 +16,16 @@ export async function POST(request: NextRequest) {
         if (!user) {
             return NextResponse.json({
                 message: "User does not exist",
-                status: 404,
                 success: false,
-            });
+            },{status:404});
         }
         //check if password is correct
         const isPasswordCorrect = await bcryptjs.compare(password, user.password);
         if (!isPasswordCorrect) {
             return NextResponse.json({
                 message: "Invalid credentials",
-                status: 401,
                 success: false,
-            });
+            },{status: 401});
         }
 
         // create a token data
