@@ -9,7 +9,8 @@ export function proxy(request: NextRequest) {
     path === "/login" ||
     path === "/signup" ||
     path === "/verifyemail" ||
-    path === "/forgotpassword";
+    path === "/forgotpassword" ||
+    path === "/resetpassword";
   const token = request.cookies.get("token")?.value || "";
   if (isPathPublic && token) {
     return NextResponse.redirect(new URL("/", request.nextUrl));
