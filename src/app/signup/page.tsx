@@ -4,6 +4,7 @@ import Link from "next/link";
 import {useRouter} from "next/navigation";
 import axios from "axios";
 import { toast } from "react-hot-toast";
+import { toast, Toaster } from "react-hot-toast";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -20,11 +21,13 @@ export default function SignupPage() {
         setLoading(true);
        const response=  await axios.post("/api/users/signup",user)
         console.log("Signup success",response.data);
+        toast.success('signup success')
         router.push("/login");
       }
       catch (error:any) {
         console.log(error.message);
         toast.error(error.message);
+        toast.error('something went wrong')
       }
       finally {
         setLoading(false);
@@ -43,6 +46,7 @@ export default function SignupPage() {
     <div className="flex flex-col items-center justify-center min-h-screen py-2">
       <h1>{loading ? "Processing..." : "Signup"}</h1>
       <hr />
+      <Toaster position="top-right" />
       <label htmlFor="username">username</label>
       <input
         className="p-2 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:border-gray-600 text-black"

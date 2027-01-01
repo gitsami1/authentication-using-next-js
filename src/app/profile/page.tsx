@@ -12,7 +12,7 @@ export default function ProfilePage() {
 
     const logout = async () => {
         try {
-            await axios.get('/api/users/logout')
+            await axios.post('/api/users/logout')
             toast.success('Logout Succesful')
             router.push('/login')
         }

@@ -1,7 +1,7 @@
 import {NextResponse} from "next/server";
 
 
-export async function GET(request: Request) {
+export async function post(request: Request) {
 
     try{
         const response = NextResponse.json({message: "Logout successful", success:true});
