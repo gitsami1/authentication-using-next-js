@@ -25,6 +25,9 @@ export const config = {
     '/profile',
     '/login',
     '/signup',
-    '/verifyemail'
+    '/verifyemail',
+    '/changePassword',
+    '/resetpassword',
+    '/forgotpassword',
   ]
 };

@@ -32,7 +32,7 @@ export default function ProfilePage() {
       <div className="flex flex-col items-center justify-center min-h-screen py-2">
         <Toaster position="top-right" />
         <h1 className="text-4xl font-bold mb-4">Profile Page</h1>
-        <h2 className='p-3 rounded bg-green-500'>
+        <h2 className="p-3 rounded bg-green-500">
           {data === "nothing" ? (
             "nothing"
           ) : (
@@ -47,12 +47,13 @@ export default function ProfilePage() {
         >
           Logout
         </button>
-        <button
-          className="mt-4 px-4 py-2  bg-blue-500 text-white rounded hover:bg-blue-600"
-          onClick={getUserDetails}
+        <hr />
+        <Link
+          href="/changePassword"
+          className="mt-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
         >
-          getUserDetails
-        </button>
+          Change Password
+        </Link>
       </div>
     );
 }
