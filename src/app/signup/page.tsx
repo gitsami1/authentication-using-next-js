@@ -3,7 +3,6 @@ import React,{useEffect} from "react";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
 import axios from "axios";
-import { toast } from "react-hot-toast";
 import { toast, Toaster } from "react-hot-toast";
 
 export default function SignupPage() {

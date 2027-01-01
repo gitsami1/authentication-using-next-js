@@ -85,10 +85,9 @@ export const sendMailNew = async ({ email, emailType, userId }: any) => {
     </html>
   `,
     };
-    
-    // return await transport.sendMail(mailOptions);
-     await transport.sendMail(mailOptions);
 
+    // return await transport.sendMail(mailOptions);
+    await transport.sendMail(mailOptions);
   } catch (error: any) {
     throw new Error(error.message);
   }
